@@ -11,7 +11,9 @@ from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "docs"
-DOMAIN = "wedgevault.com"
+# Set to "wedgevault.com" once Porkbun points at GitHub. While it is "", the site
+# lives at https://wedgevault.github.io/ instead.
+DOMAIN = ""
 COMMENT_META = re.compile(r"<!--\s*([\w ]+?):\s*(.*?)\s*-->\s*")
 
 
@@ -162,7 +164,8 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
-    (OUT / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8", newline="\n")
+    if DOMAIN:
+        (OUT / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8", newline="\n")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     if (ROOT / "gallery").is_dir():
         for f in (ROOT / "gallery").rglob("*"):
