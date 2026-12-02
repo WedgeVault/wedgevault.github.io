@@ -1,0 +1,56 @@
+HOW TO UPDATE WEDGEVAULT.COM
+============================
+
+Everything you would normally change is a plain text file. Open it in Notepad,
+type, save. Then:
+
+  1. Double-click "Preview site.bat"  - builds the site and opens it in your
+     browser. Only you can see it.
+  2. Double-click "Publish site.bat"  - sends it to wedgevault.com.
+
+
+CHANGE THE ABOUT PAGE
+---------------------
+Open "pages\about.txt". Leave the top four lines alone and write underneath.
+Leave a blank line between paragraphs.
+
+
+ADD OR CHANGE A PROJECT
+-----------------------
+Open "projects.txt". Each project is a small block. Copy one, change the text,
+keep a blank line between blocks.
+
+
+CHANGE THE TICKER, BADGES, TAGLINE OR LATEST RELEASE
+----------------------------------------------------
+Open "settings.txt". Each line says what it is.
+
+
+ADD A WHOLE NEW PAGE
+--------------------
+Copy "pages\about.txt", give it a new name, and change the top lines:
+
+    title:   what shows on the browser tab
+    heading: the title on the blue bar
+    address: the web address, e.g. "cars" gives wedgevault.com/cars/
+
+Then add a link to it in the menu inside "layout.html" (look for "Main Menu").
+
+
+FORMATTING YOU CAN USE IN ANY .TXT PAGE OR POST
+-----------------------------------------------
+    # A heading
+    - a bullet point
+    **bold words**
+    [words to click](https://example.com)
+
+
+WHAT THE REST IS
+----------------
+    pages\*.html   the fancier pages (home, FreeKeeper, links)
+    layout.html    the frame around every page: banner, menu, side boxes
+    static\        the logo and the colours/styles
+    brand\         logo files
+    parked\        the Soapbox (opinion posts), switched off for now
+    docs\          the finished site. Rebuilt every time; don't edit by hand.
+    build.py       the thing that builds it

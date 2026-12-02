@@ -1,0 +1,26 @@
+# Site-wide bits. Change the text after the colon, then run "Preview site.bat".
+
+tagline: Free software you actually own
+
+# The Latest Release box on the left
+latest name: FreeKeeper 1.0.0
+latest about: PC maintenance for Windows
+latest link: https://github.com/WedgeVault/FreeKeeper/releases/latest
+
+# The scrolling line under the menu. One "ticker:" line per message, as many as you like.
+ticker: Welcome to WedgeVault
+ticker: FreeKeeper 1.0.0 is out now for Windows 10 and 11
+ticker: Your free trial of this website will never expire
+ticker: No account required. No, really.
+ticker: This site will never ask to send you notifications
+ticker: Now with 100% fewer "Upgrade to Pro" buttons
+ticker: We value your privacy, which is why we don't have any of your data
+ticker: Best viewed with any browser you like
+
+# The little badges on the left. Top line | bottom line. Keep each line short (about 16 letters).
+badge: Best viewed with | ANY BROWSER
+badge: 0 cookies | 0 TRACKERS
+badge: Free as in | ACTUALLY FREE
+badge: You bought it. | YOU OWN IT.
+badge: No "Pro" version. | EVER.
+badge: Enshittification | STOPS HERE

@@ -1,0 +1,25 @@
+title: About - WedgeVault
+heading: About WedgeVault
+menu: about
+address: about
+
+WedgeVault is one person making free software and putting it somewhere you can find it.
+
+There was a stretch, roughly the 80s through the early 2000s, when technology got one thing very right.
+You could tell what a thing was for. It did that job. And once you bought it, it was yours. A tool didn't
+need an account. A program came on a disc and kept working until you decided otherwise. Things had
+buttons, manuals, and a shape somebody was proud of.
+
+Newer doesn't automatically mean better. A lot of what gets sold as progress today is the same tool with
+a subscription attached, an ad in the corner and a habit of reporting home.
+
+For me, peak technology is whatever respects the person using it, whether that's hardware, software or
+a plain old hand tool. It does the job. It stays out of your way. It lasts. And its owner can open it up,
+fix it or change it.
+
+That's what gets built here: old-fashioned on purpose, with today's know-how where it actually helps.
+This site follows the same rule, which is why it looks the way it does.
+
+# Get in touch
+The best way is through [GitHub](https://github.com/WedgeVault). Each project has an Issues page for
+bugs and ideas.

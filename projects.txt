@@ -1,0 +1,13 @@
+# One block per project, with a blank line between blocks. They appear in this order.
+# status: "Released" shows green, anything else shows grey. "link" is optional.
+
+name: FreeKeeper
+link: /freekeeper/
+status: Released
+version: 1.0.0
+runs on: Windows 10 / 11
+about: Free, open-source PC maintenance. Cleaning, uninstalling, startup control, privacy and more in one app.
+
+name: More in the workshop
+status: Soon
+about: Other tools are on the bench. They show up here when they're ready, not before.

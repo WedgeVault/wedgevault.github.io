@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="wrap">
+
+  <div id="banner">
+    <a href="/" class="brand">
+      <img src="/logo.svg" width="84" height="84" alt="WedgeVault logo">
+      <span class="words">
+        <span class="name">WedgeVault</span>
+        <span class="tag">{{tagline}} &nbsp;&bull;&nbsp; Est. 2026</span>
+      </span>
+    </a>
+  </div>
+  <div class="stripes"><i></i><i></i><i></i><i></i></div>
+
+  <div id="toolbar">
+    <a class="btn {{on_home}}" href="/">Home</a>
+    <a class="btn {{on_projects}}" href="/projects/">Projects</a>
+    <a class="btn {{on_about}}" href="/about/">About</a>
+    <a class="btn {{on_links}}" href="/links/">Links</a>
+    <a class="btn" href="https://github.com/WedgeVault">GitHub</a>
+  </div>
+  <div id="location" aria-hidden="true">
+    <span class="lbl">Location:</span>
+    <span class="field">https://wedgevault.com/{{path}}</span>
+  </div>
+  <div id="ticker" aria-hidden="true"><span>{{ticker}}</span></div>
+
+  <div id="cols">
+    <div id="side">
+
+      <div class="panel">
+        <h3 class="bar">Main Menu</h3>
+        <ul class="menu">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/freekeeper/">FreeKeeper</a></li>
+          <li><a href="/about/">About WedgeVault</a></li>
+          <li><a href="/links/">Links</a></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3 class="bar">Latest Release</h3>
+        <div class="pad c">
+          <b>{{latest_name}}</b><br>
+          <span class="small">{{latest_about}}</span><br>
+          <a class="dl" href="{{latest_link}}">Download</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="bar">Badges</h3>
+        <div class="badges">{{badges}}</div>
+      </div>
+
+    </div>
+    <div id="main">
+{{content}}
+    </div>
+  </div>
+
+  <div id="footer">
+    <div class="stripes"><i></i><i></i><i></i><i></i></div>
+    <p>&copy; 2026 WedgeVault &nbsp;|&nbsp; <a href="/">Home</a> &nbsp;|&nbsp; <a href="/projects/">Projects</a>
+    &nbsp;|&nbsp; <a href="https://github.com/WedgeVault">GitHub</a></p>
+    <p class="small">This site sets no cookies, shows no ads and tracks nobody.</p>
+  </div>
+
+</div>
+</body>
+</html>
