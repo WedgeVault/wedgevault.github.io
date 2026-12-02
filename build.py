@@ -11,9 +11,9 @@ from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "docs"
-# Set to "wedgevault.com" once Porkbun points at GitHub. While it is "", the site
-# lives at https://wedgevault.github.io/ instead.
-DOMAIN = ""
+# The address the site lives at. Set to "" to go back to
+# https://wedgevault.github.io/ instead.
+DOMAIN = "wedgevault.com"
 COMMENT_META = re.compile(r"<!--\s*([\w ]+?):\s*(.*?)\s*-->\s*")
 
 
