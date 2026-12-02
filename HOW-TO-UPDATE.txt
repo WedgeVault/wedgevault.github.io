@@ -15,6 +15,27 @@ Open "pages\about.txt". Leave the top four lines alone and write underneath.
 Leave a blank line between paragraphs.
 
 
+ADD SCREENSHOTS TO A PAGE
+-------------------------
+Each page can have its own folder of pictures inside "gallery".
+FreeKeeper's is already set up: drop pictures into
+
+    gallery\freekeeper\
+
+and they appear on the FreeKeeper page as a bar of small pictures that open
+full size when clicked.
+
+- Order = alphabetical by file name. Start names with numbers to choose it:
+  01-home.png, 02-cleaner.png
+- The file name becomes the caption: "02-cleaner.png" shows as "Cleaner".
+- An empty folder shows nothing, so there is never a blank box.
+
+For another page: make a new folder, e.g. gallery\yarchiver\, then put this
+line in that page's file where the pictures should go:
+
+    {{gallery: yarchiver}}
+
+
 ADD OR CHANGE A PROJECT
 -----------------------
 Open "projects.txt". Each project is a small block. Copy one, change the text,
@@ -50,6 +71,7 @@ WHAT THE REST IS
     pages\*.html   the fancier pages (home, FreeKeeper, links)
     layout.html    the frame around every page: banner, menu, side boxes
     static\        the logo and the colours/styles
+    gallery\       screenshots, one folder per page
     brand\         logo files
     parked\        the Soapbox (opinion posts), switched off for now
     docs\          the finished site. Rebuilt every time; don't edit by hand.

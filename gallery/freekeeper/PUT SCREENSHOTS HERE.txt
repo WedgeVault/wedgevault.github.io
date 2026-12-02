@@ -1,0 +1,10 @@
+Drop screenshots of FreeKeeper into this folder (png, jpg, gif or webp).
+
+They show up on wedgevault.com/freekeeper/ as a bar of small pictures.
+
+- The order is the alphabetical order of the file names. Start names with
+  numbers to choose the order: 01-home.png, 02-cleaner.png, 03-startup.png
+- The file name becomes the caption: "02-cleaner.png" is shown as "Cleaner".
+- To remove a picture, delete the file.
+
+Then double-click "Preview site.bat" to look, and "Publish site.bat" to go live.

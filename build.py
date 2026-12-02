@@ -7,6 +7,7 @@ import html
 import pathlib
 import re
 import shutil
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "docs"
@@ -88,6 +89,30 @@ def project_table():
             '<th class="c">Version</th><th class="c">Runs on</th></tr>%s</table>' % rows)
 
 
+IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
+GALLERY_TAG = re.compile(r"(?:<p>)?\{\{gallery:\s*([\w -]+?)\s*\}\}(?:</p>)?")
+
+
+def gallery(match):
+    """{{gallery: name}} -> a bar of thumbnails from the folder gallery/name. Empty folder = nothing shown."""
+    name = match.group(1)
+    folder = ROOT / "gallery" / name
+    if not folder.is_dir():
+        return ""
+    links = ""
+    for f in sorted(folder.iterdir(), key=lambda p: p.name.lower()):
+        if f.suffix.lower() not in IMAGE_TYPES:
+            continue
+        caption = re.sub(r"^[\d\s._-]+", "", f.stem).replace("-", " ").replace("_", " ").strip().capitalize()
+        caption = html.escape(caption or f.stem)
+        url = "/gallery/%s/%s" % (quote(name), quote(f.name))
+        links += '<a href="%s" title="%s"><img src="%s" alt="%s" loading="lazy"></a>' % (url, caption, url, caption)
+    if not links:
+        return ""
+    return ('<div class="panel"><h2 class="bar">Screenshots</h2><div class="thumbs">%s</div>'
+            '<p class="small c thumbhint">Click a picture to see it full size.</p></div>' % links)
+
+
 def post_table(posts):
     rows = "".join(
         '<tr><td class="ico"><span class="folder"></span></td>'
@@ -139,6 +164,12 @@ def main():
     shutil.copytree(ROOT / "static", OUT)
     (OUT / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8", newline="\n")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    if (ROOT / "gallery").is_dir():
+        for f in (ROOT / "gallery").rglob("*"):
+            if f.is_file() and f.suffix.lower() in IMAGE_TYPES:
+                target = OUT / "gallery" / f.relative_to(ROOT / "gallery")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target)
 
     # Soapbox posts: posts/YYYY-MM-DD-some-name.txt, newest first
     posts = []
@@ -163,6 +194,7 @@ def main():
         else:
             continue
         content = content.replace("{{post_table}}", post_table(posts)).replace("{{project_table}}", project_table())
+        content = GALLERY_TAG.sub(gallery, content)
         path = meta.get("address", "").strip("/")
         write(path, render(meta, content, path + "/" if path else ""))
         count += 1
